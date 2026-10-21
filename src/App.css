@@ -6,34 +6,32 @@ body {
   position: absolute;
   top: 10%;
   left: 50%;
-  transform: translate(-40%, 30%);
+  transform: translate(-40% , 30%);
 }
 
-.app-container .main-heading {
+.main-heading > h1 {
   text-align: center;
-} 
-
-.app-container h1 {
   color: white;
+  font-size: 40px;
 }
 
 .app-container .app-input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 0.8em;
-  width: 20em;
-  height: 2em;
+  margin-top: 15px;
+  width: 350px;
+  height: 35px;
   background-color: white;
-  border-radius: 6px;
   padding: 5px;
+  border-radius: 5px;
 }
 
 .app-container .app-input input {
   width: 100%;
-  height: 1.6em;
-  border-color: transparent;
-  outline-color: transparent;
+  height: 35px;
+  border: transparent;
+  outline: transparent;
 }
 
 .app-container i {
@@ -43,17 +41,10 @@ body {
   margin-right: 5px;
 }
 
-.app-container .todos {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.app-container .todos .todo {
+.app-container .todo {
   margin-top: 15px;
-  width: 20em;
-  height: 2.5em;
+  width: 350px;
+  height: 40px;
   background-color: white;
   display: flex;
   justify-content: space-between;
@@ -62,15 +53,18 @@ body {
   padding: 5px;
 }
 
-.app-container .todos .todo .left {
+.app-container .todo .left {
   display: flex;
-  justify-content: flex-start;
   align-items: center;
 }
 
-.app-container .todos .todo .left p ,
-.app-container .todos .todo .left del {
+.app-container .todo .left div {
   margin-left: 6px;
-  font-size: 15px;
   font-weight: 600;
+  font-size: 15px;
+}
+
+#todo-item {
+  text-decoration: line-through;
+  opacity: 0.5;
 }
