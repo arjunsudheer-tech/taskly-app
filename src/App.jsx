@@ -3,8 +3,8 @@ import './App.css';
 
 const App = () => {
 
+  const [todos, setToDos] = useState(JSON.parse(localStorage.getItem('todos')) || []);
   const [todo , setToDo] = useState('');
-  const [todos , setToDos] = useState(JSON.parse(localStorage.getItem('todos')) || []);
   const [editId , setEditId] = useState(null);
 
   const inputRef = useRef(null);
@@ -14,61 +14,42 @@ const App = () => {
     inputRef.current.focus();
   } , [todos]);
 
-  const handleInput = (e) => {
-    setToDo(e.target.value);
-  }
-
-  const handleKeyDown = (e) => {
-    if(e.key === 'Enter') {
-      onAdd();
-    }
-  }
-
-  const onAdd = () => {
+  const addToDo = () => {
 
     if(!todo.trim()) return;
 
     if(editId !== null) {
-      const updatedToDo = todos.map((to) => {
-        if(to.id === editId) {
-          return {...to , item: todo};
-        }
-        return to;
-      });
 
-      setToDos(updatedToDo);
+      setToDos((prev) => 
+        prev.map((to) => 
+          to.id === editId
+            ? {...to , item: todo.trim() }
+            : to
+      ))
       setEditId(null);
+      setToDo('');
 
     } else {
-
-      const newToDo = {
-        id: Date.now(),
-        item: todo,
-        status: false
-      }
-      setToDos((prevToDos) => [...prevToDos,newToDo]);
+        const newToDo = {
+          id: Date.now(),
+          item: todo.trim(),
+          status: false
+        }
+    
+        setToDos((prev) => [...prev , newToDo]);
+    
+        setToDo('');
     }
-    setToDo('');
-  } 
-
-  const onComplete = (id) => {
-    let completed = todos.map((todo) => {
-      if(todo.id === id) {
-        return ({...todo , status: !todo.status})
-      }
-      return todo;
-    })
-    setToDos(completed);
   }
 
-  const onEdit = (id) => {
-    const selectedTodo = todos.find((todo) => todo.id === id);
-    setToDo(selectedTodo.item);
-    setEditId(id);
+  const handleKeyDown = (e) => {
+    if(e.key === 'Enter') {
+      addToDo();
+    }
   }
 
-  const onDelete = (id) => {
-    setToDos(todos.filter((todo) => todo.id !== id));
+  const deleteToDo = (id) => {
+    setToDos((prev) => prev.filter((todo) => todo.id !== id));
 
     if(editId === id) {
       setEditId(null);
@@ -76,55 +57,62 @@ const App = () => {
     }
   }
 
+  const toggleToDo = (id) => {
+    setToDos((prev) => 
+      prev.map((todo) => 
+        todo.id === id
+          ? {...todo , status: !todo.status}
+          : todo
+    )
+  );
+  };
+
+  const editToDo = (id) => {
+    const selectedToDo = todos.find((todo) => todo.id === id);
+    setToDo(selectedToDo.item);
+    setEditId(id);
+  }
+
   return (
-    <div className="app-container">
+    <div className='main-container'>
       <div className="main-heading">
-        <h1>Taskly App</h1>
+        <h1>ToDo App</h1>
       </div>
-      <div className="app-input">
+      <div className="input-container">
         <input 
+          type="text"
+          placeholder='Enter todo item...' 
           value={todo}
-          type="text" 
-          placeholder="Enter todo item..."
-          onChange={handleInput}
+          onChange={(e) => setToDo(e.target.value)}
           onKeyDown={handleKeyDown}
           ref={inputRef}
-          />
-          <i className="fas fa-plus" onClick={onAdd}></i>
+        />
+        <i className={editId !== null ? "fa-solid fa-check" : "fa-solid fa-plus"} onClick={addToDo}></i>
       </div>
 
       <div className="todos">
 
         {
           todos.map((todo) => {
-            return (
+            return(
             <div className="todo" key={todo.id}>
               <div className="left">
                 <input 
                   type="checkbox" 
                   checked={todo.status}
-                  onChange={() => onComplete(todo.id)}
+                  onChange={() =>toggleToDo(todo.id)}
                 />
-                <div id={todo.status ? 'todo-item' : ''}>{todo.item}</div>
+                <div className={todo.status ? 'todo-item' : ''}>{todo.item}</div>
               </div>
               <div className="right">
-                <i 
-                  className="fa-solid fa-pen-to-square" 
-                  title='Edit'
-                  onClick={() => onEdit(todo.id)}
-                >
-                </i>
-                <i 
-                  className="fas fa-times" 
-                  title='Delete'
-                  onClick={() => onDelete(todo.id)}
-                >
-                </i>
+                <i className="fa-solid fa-pen-to-square" onClick={() => editToDo(todo.id)}></i>
+                <i className="fa-solid fa-x" onClick={() => deleteToDo(todo.id)}></i>
               </div>
             </div>
             );
           })
         }
+
       </div>
     </div>
   )
