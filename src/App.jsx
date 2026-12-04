@@ -11,8 +11,11 @@ const App = () => {
 
   useEffect(() => {
     localStorage.setItem('todos',JSON.stringify(todos));
-    inputRef.current.focus();
   } , [todos]);
+
+  useEffect(() => {
+    inputRef.current.focus();
+  } , []);
 
   const addToDo = () => {
 

@@ -2,7 +2,7 @@ body {
   background-color: #293342;
 }
 
-.app-container {
+.main-container {
   position: absolute;
   top: 10%;
   left: 50%;
@@ -15,7 +15,7 @@ body {
   font-size: 40px;
 }
 
-.app-container .app-input {
+.main-container .input-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,21 +27,21 @@ body {
   border-radius: 5px;
 }
 
-.app-container .app-input input {
+.main-container .input-container input {
   width: 100%;
   height: 35px;
   border: transparent;
   outline: transparent;
 }
 
-.app-container i {
+.main-container i {
   cursor: pointer;
   font-size: large;
   font-weight: 900;
   margin-right: 5px;
 }
 
-.app-container .todo {
+.main-container .todo {
   margin-top: 15px;
   width: 350px;
   height: 40px;
@@ -53,18 +53,18 @@ body {
   padding: 5px;
 }
 
-.app-container .todo .left {
+.main-container .todo .left {
   display: flex;
   align-items: center;
 }
 
-.app-container .todo .left div {
+.main-container .todo .left div {
   margin-left: 6px;
   font-weight: 600;
   font-size: 15px;
 }
 
-#todo-item {
+.todo-item {
   text-decoration: line-through;
   opacity: 0.5;
 }
